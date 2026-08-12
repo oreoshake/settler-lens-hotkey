@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="nm-settler-lens-hotkey" version="1" xmlns="ModInfo">
     <Properties>
-        <Name>Settler Lens Hotkey (1)</Name>
-        <Description>Binds the 1 key to open the Settler lens (press again to return to the default lens). Rebindable in the keyboard options.</Description>
+        <Name>Lens Hotkeys</Name>
+        <Description>Binds number keys 0-5 to the map lenses (0 None, 1 Settler, 2 Continent, 3 Trade, 4 Appeal, 5 Discovery). Pressing a lens key again toggles it back to None. Rebindable in the keyboard options.</Description>
         <Authors>neil</Authors>
         <Package>Mod</Package>
         <AffectsSavedGames>0</AffectsSavedGames>

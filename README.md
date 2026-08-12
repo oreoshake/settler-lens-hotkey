@@ -1,27 +1,40 @@
-# Settler Lens Hotkey (1)
+# Lens Hotkeys
 
-A UI mod for **Sid Meier's Civilization VII** that binds the **`1`** key to the
-built-in **Settler lens**. Press `1` to open the Settler lens; press it again to
-return to the default lens. The binding is rebindable from the game's keyboard
-options menu.
+A UI mod for **Sid Meier's Civilization VII** that binds the number keys to the
+map lenses, so you can switch overlays without opening the lens menu.
+
+| Key | Lens |
+|-----|------|
+| `0` | None (clear) |
+| `1` | Settler |
+| `2` | Continent |
+| `3` | Trade |
+| `4` | Appeal |
+| `5` | Discovery |
+
+**True toggle:** pressing a lens key while that lens is already active switches
+back to **None**. Every binding is rebindable from **Options → Key Bindings**
+(numpad `0`–`5` are bound as secondary keys too).
+
+Only the user-selectable lenses are bound. The contextual lenses (diplomacy,
+founder, city, building placement, acquire tile, cinematic, hotseat) are
+intentionally left out — the game activates those automatically for their
+interface modes, so a hotkey to force them would misbehave.
 
 ## How it works
 
-The mod uses Civ VII's normal input pipeline — keys map to named input actions, and
-the UI's `HotkeyManager` dispatches those actions:
+Civ VII maps keys to named input actions, and the UI's `HotkeyManager` dispatches
+them:
 
-- **`config/input.xml`** registers a new input action `nm-toggle-settler-lens`,
-  makes it active in the World and Unit input contexts, and gives it a default
-  binding of `KEY_1` (plus numpad `KEY_NP_1`).
-- **`ui/settler-lens-hotkey.js`** wraps `HotkeyManager.handleInput` to catch that
-  action and call `LensManager.setActiveLens('fxs-settler-lens')` (toggling back to
-  `fxs-default-lens` when the Settler lens is already active). All other input falls
-  through to the game's original handler untouched.
-- **`text/en_us/InGameText.xml`** provides the action's display name/description so
-  it appears cleanly in the keyboard rebinding menu.
-
-Because it registers a real input action, you can rebind or clear the key from
-**Options → Key Bindings** like any built-in shortcut.
+- **`config/input.xml`** registers one input action per lens (`nm-lens-*`), makes
+  each active in the World and Unit contexts, and sets the default number-key
+  bindings.
+- **`ui/settler-lens-hotkey.js`** wraps `HotkeyManager.handleInput`, maps each
+  action to its lens id, and calls `LensManager.setActiveLens(...)` (toggling back
+  to `fxs-default-lens` when the lens is already active). All other input falls
+  through to the game's original handler.
+- **`text/en_us/InGameText.xml`** supplies the names/descriptions shown in the
+  keybinding menu.
 
 ## Install
 
@@ -29,15 +42,16 @@ Copy the `settler-lens-hotkey` folder into your Mods directory:
 
 - **Windows:** `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods\`
 - **macOS:** `~/Library/Application Support/Civilization VII/Mods/`
+- **Linux (Steam/Proton, snap):** `~/snap/steam/common/My Games/Sid Meier's Civilization VII/Mods/`
 
-Then enable **Settler Lens Hotkey (1)** in the in-game Mods / Add-Ons menu.
+Then enable **Lens Hotkeys** in the in-game Mods / Add-Ons menu.
 
 ## Notes
 
-- `1` is the same default other lens-hotkey mods use for the Settler lens, so if you
-  run one of those too, rebind one of them to avoid a conflict.
-- If the key does nothing, check **Options → Key Bindings** for a clash, and look in
-  the UI console for messages prefixed with `[settler-lens-hotkey]`.
+- `1`–`5` match the numbering other lens-hotkey mods use, so if you run one of
+  those too, rebind one set in **Options → Key Bindings** to avoid a conflict.
+- If a key does nothing, check for a binding clash and look in the UI console for
+  messages prefixed with `[lens-hotkeys]`.
 
 ## Structure
 

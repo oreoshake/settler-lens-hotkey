@@ -1,20 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Database>
-    <!-- Declare a new keyboard input action. -->
+    <!-- One keyboard input action per user-selectable map lens. The contextual
+         lenses (diplomacy, founder, city, building-placement, acquire-tile,
+         cinematic, hotseat) are intentionally omitted: they are auto-activated by
+         their interface modes and forcing them from a hotkey would misbehave. -->
     <InputActions>
-        <Replace ActionId="nm-toggle-settler-lens" DeviceType="Keyboard"
-            Name="LOC_NM_SETTLER_LENS_HOTKEY_NAME"
-            Description="LOC_NM_SETTLER_LENS_HOTKEY_DESCRIPTION" />
+        <Replace ActionId="nm-lens-none"      DeviceType="Keyboard" Name="LOC_NM_LENS_NONE_NAME"      Description="LOC_NM_LENS_NONE_DESC" />
+        <Replace ActionId="nm-lens-settler"   DeviceType="Keyboard" Name="LOC_NM_LENS_SETTLER_NAME"   Description="LOC_NM_LENS_SETTLER_DESC" />
+        <Replace ActionId="nm-lens-continent" DeviceType="Keyboard" Name="LOC_NM_LENS_CONTINENT_NAME" Description="LOC_NM_LENS_CONTINENT_DESC" />
+        <Replace ActionId="nm-lens-trade"     DeviceType="Keyboard" Name="LOC_NM_LENS_TRADE_NAME"     Description="LOC_NM_LENS_TRADE_DESC" />
+        <Replace ActionId="nm-lens-appeal"    DeviceType="Keyboard" Name="LOC_NM_LENS_APPEAL_NAME"    Description="LOC_NM_LENS_APPEAL_DESC" />
+        <Replace ActionId="nm-lens-discovery" DeviceType="Keyboard" Name="LOC_NM_LENS_DISCOVERY_NAME" Description="LOC_NM_LENS_DISCOVERY_DESC" />
     </InputActions>
-    <!-- Make the action active in the map-facing contexts (world view and while a
-         unit is selected), matching how the built-in lens hotkeys behave. -->
+    <!-- Active in the map-facing contexts (world view and while a unit is selected). -->
     <InputContextConstraints>
-        <Replace ActionId="nm-toggle-settler-lens" ContextId="World" />
-        <Replace ActionId="nm-toggle-settler-lens" ContextId="Unit" />
+        <Replace ActionId="nm-lens-none"      ContextId="World" /> <Replace ActionId="nm-lens-none"      ContextId="Unit" />
+        <Replace ActionId="nm-lens-settler"   ContextId="World" /> <Replace ActionId="nm-lens-settler"   ContextId="Unit" />
+        <Replace ActionId="nm-lens-continent" ContextId="World" /> <Replace ActionId="nm-lens-continent" ContextId="Unit" />
+        <Replace ActionId="nm-lens-trade"     ContextId="World" /> <Replace ActionId="nm-lens-trade"     ContextId="Unit" />
+        <Replace ActionId="nm-lens-appeal"    ContextId="World" /> <Replace ActionId="nm-lens-appeal"    ContextId="Unit" />
+        <Replace ActionId="nm-lens-discovery" ContextId="World" /> <Replace ActionId="nm-lens-discovery" ContextId="Unit" />
     </InputContextConstraints>
-    <!-- Default binding: the 1 key (and numpad 1). Users can rebind it in options. -->
+    <!-- Default bindings: number-row key and its numpad twin. Rebindable in options. -->
     <InputActionDefaultGestures>
-        <Replace ActionId="nm-toggle-settler-lens" Index="0" GestureType="KBMouse" GestureData="KEY_1" />
-        <Replace ActionId="nm-toggle-settler-lens" Index="1" GestureType="KBMouse" GestureData="KEY_NP_1" />
+        <Replace ActionId="nm-lens-none"      Index="0" GestureType="KBMouse" GestureData="KEY_0" /> <Replace ActionId="nm-lens-none"      Index="1" GestureType="KBMouse" GestureData="KEY_NP_0" />
+        <Replace ActionId="nm-lens-settler"   Index="0" GestureType="KBMouse" GestureData="KEY_1" /> <Replace ActionId="nm-lens-settler"   Index="1" GestureType="KBMouse" GestureData="KEY_NP_1" />
+        <Replace ActionId="nm-lens-continent" Index="0" GestureType="KBMouse" GestureData="KEY_2" /> <Replace ActionId="nm-lens-continent" Index="1" GestureType="KBMouse" GestureData="KEY_NP_2" />
+        <Replace ActionId="nm-lens-trade"     Index="0" GestureType="KBMouse" GestureData="KEY_3" /> <Replace ActionId="nm-lens-trade"     Index="1" GestureType="KBMouse" GestureData="KEY_NP_3" />
+        <Replace ActionId="nm-lens-appeal"    Index="0" GestureType="KBMouse" GestureData="KEY_4" /> <Replace ActionId="nm-lens-appeal"    Index="1" GestureType="KBMouse" GestureData="KEY_NP_4" />
+        <Replace ActionId="nm-lens-discovery" Index="0" GestureType="KBMouse" GestureData="KEY_5" /> <Replace ActionId="nm-lens-discovery" Index="1" GestureType="KBMouse" GestureData="KEY_NP_5" />
     </InputActionDefaultGestures>
 </Database>

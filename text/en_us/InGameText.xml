@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Database>
     <EnglishText>
-        <Replace Tag="LOC_NM_SETTLER_LENS_HOTKEY_NAME">
-            <Text>Toggle Settler Lens</Text>
-        </Replace>
-        <Replace Tag="LOC_NM_SETTLER_LENS_HOTKEY_DESCRIPTION">
-            <Text>Open the Settler lens; press again to return to the default lens.</Text>
-        </Replace>
+        <Replace Tag="LOC_NM_LENS_NONE_NAME"><Text>Lens: None</Text></Replace>
+        <Replace Tag="LOC_NM_LENS_NONE_DESC"><Text>Clear the active map lens (return to the default view).</Text></Replace>
+
+        <Replace Tag="LOC_NM_LENS_SETTLER_NAME"><Text>Lens: Settler</Text></Replace>
+        <Replace Tag="LOC_NM_LENS_SETTLER_DESC"><Text>Toggle the Settler lens. Press again to clear it.</Text></Replace>
+
+        <Replace Tag="LOC_NM_LENS_CONTINENT_NAME"><Text>Lens: Continent</Text></Replace>
+        <Replace Tag="LOC_NM_LENS_CONTINENT_DESC"><Text>Toggle the Continent lens. Press again to clear it.</Text></Replace>
+
+        <Replace Tag="LOC_NM_LENS_TRADE_NAME"><Text>Lens: Trade</Text></Replace>
+        <Replace Tag="LOC_NM_LENS_TRADE_DESC"><Text>Toggle the Trade lens. Press again to clear it.</Text></Replace>
+
+        <Replace Tag="LOC_NM_LENS_APPEAL_NAME"><Text>Lens: Appeal</Text></Replace>
+        <Replace Tag="LOC_NM_LENS_APPEAL_DESC"><Text>Toggle the Appeal lens. Press again to clear it.</Text></Replace>
+
+        <Replace Tag="LOC_NM_LENS_DISCOVERY_NAME"><Text>Lens: Discovery</Text></Replace>
+        <Replace Tag="LOC_NM_LENS_DISCOVERY_DESC"><Text>Toggle the Discovery lens. Press again to clear it.</Text></Replace>
     </EnglishText>
 </Database>

@@ -1,39 +1,51 @@
-// Settler Lens Hotkey
+// Lens Hotkeys
 //
-// Reacts to the "nm-toggle-settler-lens" input action (bound to the 1 key in
-// config/input.xml) by switching to the built-in Settler lens. Pressing it again
-// while the Settler lens is already active returns to the default lens.
+// Binds number keys to the user-selectable map lenses:
+//   0 = None (clear)   1 = Settler   2 = Continent   3 = Trade
+//   4 = Appeal         5 = Discovery
 //
-// This follows the game's input model: keys map to named input actions, and the
-// UI's HotkeyManager dispatches those actions. We wrap HotkeyManager.handleInput
-// so we can claim our action and fall through to the original for everything else.
+// True toggle: pressing a lens key while that lens is already active switches back
+// to None (the default lens). The bindings live in config/input.xml; here we react
+// to the resulting input actions by driving the LensManager. We wrap
+// HotkeyManager.handleInput so we can claim our actions and fall through to the
+// game's original handler for everything else.
 
 import HotkeyManager from '/core/ui/input/hotkey-manager.js';
 import LensManager from '/core/ui/lenses/lens-manager.js';
 
-const ACTION_ID = 'nm-toggle-settler-lens';
-const SETTLER_LENS = 'fxs-settler-lens';
 const DEFAULT_LENS = 'fxs-default-lens';
+
+// Input action id -> lens id it activates.
+const LENS_BY_ACTION = {
+    'nm-lens-none': DEFAULT_LENS,
+    'nm-lens-settler': 'fxs-settler-lens',
+    'nm-lens-continent': 'fxs-continent-lens',
+    'nm-lens-trade': 'fxs-trade-lens',
+    'nm-lens-appeal': 'fxs-general-appeal-lens',
+    'nm-lens-discovery': 'fxs-discovery-lens',
+};
 
 const baseHandleInput = HotkeyManager.handleInput;
 HotkeyManager.handleInput = function (...args) {
     const [inputEvent] = args;
     const detail = inputEvent?.detail;
 
-    // Act once per press, on the FINISH (key-up) phase, for our action only.
-    if (detail?.status === InputActionStatuses.FINISH && detail.name === ACTION_ID) {
-        try {
-            if (LensManager.getActiveLens() !== SETTLER_LENS) {
-                LensManager.setActiveLens(SETTLER_LENS);
-            } else {
-                LensManager.setActiveLens(DEFAULT_LENS);
+    if (detail?.status === InputActionStatuses.FINISH) {
+        const lens = LENS_BY_ACTION[detail.name];
+        if (lens) {
+            try {
+                // Second consecutive press of an active lens -> None (true toggle).
+                if (lens !== DEFAULT_LENS && LensManager.getActiveLens() === lens) {
+                    LensManager.setActiveLens(DEFAULT_LENS);
+                } else {
+                    LensManager.setActiveLens(lens);
+                }
+            } catch (e) {
+                console.error(`[lens-hotkeys] failed to handle ${detail.name}: ${e}`);
             }
-        } catch (e) {
-            console.error(`[settler-lens-hotkey] failed to toggle Settler lens: ${e}`);
+            return false; // consume the input
         }
-        return false; // consume the input so nothing else handles the key
     }
 
-    // Not ours: defer to the game's normal hotkey handling.
     return baseHandleInput.apply(this, args);
 };
