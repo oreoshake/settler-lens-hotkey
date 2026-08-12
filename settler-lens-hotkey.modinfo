@@ -32,9 +32,9 @@
              binding/text so it's available during an actual game. -->
         <ActionGroup id="game-settler-lens-hotkey" scope="game" criteria="always">
             <Actions>
-                <UpdateDatabase>
-                    <Item>config/input.xml</Item>
-                </UpdateDatabase>
+                <!-- NOTE: input.xml is intentionally NOT loaded here. The input
+                     tables live only in the shell/frontend database; loading it in
+                     game scope errors with "no such table: InputActions". -->
                 <UIScripts>
                     <Item>ui/settler-lens-hotkey.js</Item>
                 </UIScripts>
