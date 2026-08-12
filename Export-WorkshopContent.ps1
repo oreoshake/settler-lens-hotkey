@@ -2,9 +2,12 @@
     Export-WorkshopContent.ps1
 
     Copies ONLY the files that make up the Civ VII mod (the payload that gets
-    uploaded to the Steam Workshop) into a fresh timestamped folder on your
-    Desktop. Skips repo/build scaffolding: .git, *.md (README/WORKSHOP),
-    workshop_item.vdf, .gitignore/.gitattributes, and this script itself.
+    uploaded to the Steam Workshop) into a fixed folder on your Desktop
+    (Desktop\settler-lens-hotkey-workshop). Repeat runs overwrite that same
+    folder and delete anything in it that is no longer part of the mod, so the
+    Workshop upload path never changes. Skips repo/build scaffolding: .git,
+    .claude, *.md (README/WORKSHOP), workshop_item.vdf,
+    .gitignore/.gitattributes, and this script itself.
 
     Kept: settler-lens-hotkey.modinfo, config\, text\, ui\, preview.png
 
@@ -17,22 +20,33 @@
 
 [CmdletBinding()]
 param(
-    # Source = the repo. Defaults to the folder this script lives in.
-    [string]$Source = $PSScriptRoot,
+    # Source = the repo. Defaults to the folder this script lives in (resolved
+    # below — a loaded PowerShell profile can leave a stale global $PSScriptRoot
+    # behind, so we don't trust it as a param default).
+    [string]$Source,
 
     # Where to drop the clean copy. Defaults to your Desktop.
-    [string]$DestRoot = [Environment]::GetFolderPath('Desktop')
+    [string]$DestRoot = [Environment]::GetFolderPath('Desktop'),
+
+    # Folder name under $DestRoot. Fixed so the upload path never changes.
+    [string]$DestName = 'settler-lens-hotkey-workshop'
 )
 
 $ErrorActionPreference = 'Stop'
 
+if (-not $Source) { $Source = Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Source) { $Source = (Get-Location).Path }
 $Source = (Resolve-Path $Source).Path
 
-# Timestamped output folder so repeat runs never clobber each other.
-$stamp   = Get-Date -Format 'yyyyMMdd-HHmmss'
-$modName = Split-Path $Source -Leaf
-$Dest    = Join-Path $DestRoot "$modName-workshop-$stamp"
+# The export mirrors $Dest (see /PURGE below), so copying from the wrong folder
+# would wipe a good export. Refuse to run unless the source really is the mod.
+if (-not (Test-Path -LiteralPath (Join-Path $Source 'settler-lens-hotkey.modinfo'))) {
+    Write-Error "$Source doesn't contain settler-lens-hotkey.modinfo - that's not the mod repo. Pass -Source <repo path>."
+    exit 1
+}
+
+# Always the same folder, so Steam's upload path stays put between runs.
+$Dest = Join-Path $DestRoot $DestName
 
 Write-Host "Source: $Source"
 Write-Host "Dest:   $Dest"
@@ -40,7 +54,7 @@ Write-Host ""
 
 # --- What to leave out -------------------------------------------------------
 # Directories excluded anywhere in the tree (robocopy /XD).
-$excludeDirs = @('.git')
+$excludeDirs = @('.git', '.claude')
 
 # Files excluded by name/pattern anywhere in the tree (robocopy /XF).
 $excludeFiles = @(
@@ -51,9 +65,25 @@ $excludeFiles = @(
     '*.ps1'                     # this script (in case it lives in the repo)
 )
 
-# robocopy: /E copy subdirs incl. empty, /NFL /NDL quiet file/dir lists,
-# /NJH no job header, /NP no per-file percentage.
+# Reusing one folder means stale files can linger, so mirror instead of merge.
+# Only ever purge a folder we recognise as a previous export (or a brand new
+# one) — never blow away something the user happens to have pointed us at.
+$purge = $true
+if (Test-Path -LiteralPath $Dest) {
+    $looksLikeExport = Test-Path -LiteralPath (Join-Path $Dest 'settler-lens-hotkey.modinfo')
+    if (-not $looksLikeExport) {
+        if (@(Get-ChildItem -Force -LiteralPath $Dest).Count -gt 0) {
+            Write-Error "$Dest already exists and doesn't look like a previous export (no settler-lens-hotkey.modinfo). Move or rename it, or pass -DestName."
+            exit 1
+        }
+        $purge = $false   # empty folder: nothing to clean up
+    }
+}
+
+# robocopy: /E copy subdirs incl. empty, /PURGE drop files gone from the source,
+# /NFL /NDL quiet file/dir lists, /NJH no job header, /NP no per-file percentage.
 $roboArgs = @($Source, $Dest, '/E', '/NFL', '/NDL', '/NJH', '/NP')
+if ($purge) { $roboArgs += '/PURGE' }
 $roboArgs += '/XD'; $roboArgs += $excludeDirs
 $roboArgs += '/XF'; $roboArgs += $excludeFiles
 
