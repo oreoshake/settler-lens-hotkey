@@ -8,18 +8,18 @@ map lenses, so you can switch overlays without opening the lens menu.
 | `0` | None (clear) |
 | `1` | Settler |
 | `2` | Continent |
-| `3` | Trade |
-| `4` | Appeal |
-| `5` | Discovery |
+| `3` | Appeal |
+| `4` | Discovery |
 
 **True toggle:** pressing a lens key while that lens is already active switches
 back to **None**. Every binding is rebindable from **Options → Key Bindings**
-(numpad `0`–`5` are bound as secondary keys too).
+(numpad `0`–`4` are bound as secondary keys too).
 
-Only the user-selectable lenses are bound. The contextual lenses (diplomacy,
-founder, city, building placement, acquire tile, cinematic, hotseat) are
-intentionally left out — the game activates those automatically for their
-interface modes, so a hotkey to force them would misbehave.
+Only the user-selectable lenses are bound. The Trade lens is intentionally
+unbound (it's still available from the in-game lens menu), and the contextual
+lenses (diplomacy, founder, city, building placement, acquire tile, cinematic,
+hotseat) are intentionally left out — the game activates those automatically for
+their interface modes, so a hotkey to force them would misbehave.
 
 ## How it works
 
@@ -48,10 +48,13 @@ Then enable **Lens Hotkeys** in the in-game Mods / Add-Ons menu.
 
 ## Notes
 
-- `1`–`5` match the numbering other lens-hotkey mods use, so if you run one of
-  those too, rebind one set in **Options → Key Bindings** to avoid a conflict.
+- If you also run another lens-hotkey mod, its number keys may clash with these —
+  rebind one set in **Options → Key Bindings** to avoid a conflict.
 - If a key does nothing, check for a binding clash and look in the UI console for
   messages prefixed with `[lens-hotkeys]`.
+- Upgrading from v1: the Trade hotkey was removed and Appeal/Discovery moved to
+  `3`/`4`. If old bindings stick around, reset to defaults in **Options → Key
+  Bindings**.
 
 ## Structure
 

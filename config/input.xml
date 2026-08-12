@@ -8,7 +8,6 @@
         <Replace ActionId="nm-lens-none"      DeviceType="Keyboard" Name="LOC_NM_LENS_NONE_NAME"      Description="LOC_NM_LENS_NONE_DESC" />
         <Replace ActionId="nm-lens-settler"   DeviceType="Keyboard" Name="LOC_NM_LENS_SETTLER_NAME"   Description="LOC_NM_LENS_SETTLER_DESC" />
         <Replace ActionId="nm-lens-continent" DeviceType="Keyboard" Name="LOC_NM_LENS_CONTINENT_NAME" Description="LOC_NM_LENS_CONTINENT_DESC" />
-        <Replace ActionId="nm-lens-trade"     DeviceType="Keyboard" Name="LOC_NM_LENS_TRADE_NAME"     Description="LOC_NM_LENS_TRADE_DESC" />
         <Replace ActionId="nm-lens-appeal"    DeviceType="Keyboard" Name="LOC_NM_LENS_APPEAL_NAME"    Description="LOC_NM_LENS_APPEAL_DESC" />
         <Replace ActionId="nm-lens-discovery" DeviceType="Keyboard" Name="LOC_NM_LENS_DISCOVERY_NAME" Description="LOC_NM_LENS_DISCOVERY_DESC" />
     </InputActions>
@@ -17,7 +16,6 @@
         <Replace ActionId="nm-lens-none"      ContextId="World" /> <Replace ActionId="nm-lens-none"      ContextId="Unit" />
         <Replace ActionId="nm-lens-settler"   ContextId="World" /> <Replace ActionId="nm-lens-settler"   ContextId="Unit" />
         <Replace ActionId="nm-lens-continent" ContextId="World" /> <Replace ActionId="nm-lens-continent" ContextId="Unit" />
-        <Replace ActionId="nm-lens-trade"     ContextId="World" /> <Replace ActionId="nm-lens-trade"     ContextId="Unit" />
         <Replace ActionId="nm-lens-appeal"    ContextId="World" /> <Replace ActionId="nm-lens-appeal"    ContextId="Unit" />
         <Replace ActionId="nm-lens-discovery" ContextId="World" /> <Replace ActionId="nm-lens-discovery" ContextId="Unit" />
     </InputContextConstraints>
@@ -26,8 +24,7 @@
         <Replace ActionId="nm-lens-none"      Index="0" GestureType="KBMouse" GestureData="KEY_0" /> <Replace ActionId="nm-lens-none"      Index="1" GestureType="KBMouse" GestureData="KEY_NP_0" />
         <Replace ActionId="nm-lens-settler"   Index="0" GestureType="KBMouse" GestureData="KEY_1" /> <Replace ActionId="nm-lens-settler"   Index="1" GestureType="KBMouse" GestureData="KEY_NP_1" />
         <Replace ActionId="nm-lens-continent" Index="0" GestureType="KBMouse" GestureData="KEY_2" /> <Replace ActionId="nm-lens-continent" Index="1" GestureType="KBMouse" GestureData="KEY_NP_2" />
-        <Replace ActionId="nm-lens-trade"     Index="0" GestureType="KBMouse" GestureData="KEY_3" /> <Replace ActionId="nm-lens-trade"     Index="1" GestureType="KBMouse" GestureData="KEY_NP_3" />
-        <Replace ActionId="nm-lens-appeal"    Index="0" GestureType="KBMouse" GestureData="KEY_4" /> <Replace ActionId="nm-lens-appeal"    Index="1" GestureType="KBMouse" GestureData="KEY_NP_4" />
-        <Replace ActionId="nm-lens-discovery" Index="0" GestureType="KBMouse" GestureData="KEY_5" /> <Replace ActionId="nm-lens-discovery" Index="1" GestureType="KBMouse" GestureData="KEY_NP_5" />
+        <Replace ActionId="nm-lens-appeal"    Index="0" GestureType="KBMouse" GestureData="KEY_3" /> <Replace ActionId="nm-lens-appeal"    Index="1" GestureType="KBMouse" GestureData="KEY_NP_3" />
+        <Replace ActionId="nm-lens-discovery" Index="0" GestureType="KBMouse" GestureData="KEY_4" /> <Replace ActionId="nm-lens-discovery" Index="1" GestureType="KBMouse" GestureData="KEY_NP_4" />
     </InputActionDefaultGestures>
 </Database>

@@ -9,22 +9,23 @@ Copy-paste fields for publishing this mod to the Civilization VII Steam Workshop
 - **Suggested tags:** `UI`, `Quality of Life`
 
 **Short description:**
-> Number keys switch map lenses: 0 None, 1 Settler, 2 Continent, 3 Trade,
-> 4 Appeal, 5 Discovery. Press a lens key again to toggle it back to None.
+> Number keys switch map lenses: 0 None, 1 Settler, 2 Continent, 3 Appeal,
+> 4 Discovery. Press a lens key again to toggle it back to None.
 
 **Long description:**
 > Fast lens switching without opening the lens menu.
 >
-> - `0` None · `1` Settler · `2` Continent · `3` Trade · `4` Appeal · `5` Discovery
+> - `0` None · `1` Settler · `2` Continent · `3` Appeal · `4` Discovery
 > - True toggle: pressing an active lens's key returns to None.
-> - Numpad `0`–`5` work as secondary bindings; everything is rebindable in
+> - Numpad `0`–`4` work as secondary bindings; everything is rebindable in
 >   **Options ▸ Key Bindings**.
-> - Only the user-selectable lenses are bound; contextual lenses (diplomacy,
->   founder, city, building placement, etc.) are left alone on purpose.
+> - Only the user-selectable lenses are bound; the Trade lens is intentionally
+>   unbound, and contextual lenses (diplomacy, founder, city, building
+>   placement, etc.) are left alone on purpose.
 > - UI-only; does not affect saved games.
 >
-> Tip: `1`–`5` are the numbering other lens-hotkey mods use — if you run one of
-> those too, rebind one set to avoid a conflict.
+> Tip: if you run another lens-hotkey mod too, its number keys may clash with
+> these — rebind one set to avoid a conflict.
 
 ## Publishing on Windows (official Modding SDK / ModBuddy)
 

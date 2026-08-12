@@ -1,8 +1,8 @@
 // Lens Hotkeys
 //
 // Binds number keys to the user-selectable map lenses:
-//   0 = None (clear)   1 = Settler   2 = Continent   3 = Trade
-//   4 = Appeal         5 = Discovery
+//   0 = None (clear)   1 = Settler   2 = Continent
+//   3 = Appeal         4 = Discovery
 //
 // True toggle: pressing a lens key while that lens is already active switches back
 // to None (the default lens). The bindings live in config/input.xml; here we react
@@ -20,7 +20,6 @@ const LENS_BY_ACTION = {
     'nm-lens-none': DEFAULT_LENS,
     'nm-lens-settler': 'fxs-settler-lens',
     'nm-lens-continent': 'fxs-continent-lens',
-    'nm-lens-trade': 'fxs-trade-lens',
     'nm-lens-appeal': 'fxs-general-appeal-lens',
     'nm-lens-discovery': 'fxs-discovery-lens',
 };
