@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="nm-settler-lens-hotkey" version="1" xmlns="ModInfo">
+    <Properties>
+        <Name>Settler Lens Hotkey (1)</Name>
+        <Description>Binds the 1 key to open the Settler lens (press again to return to the default lens). Rebindable in the keyboard options.</Description>
+        <Authors>neil</Authors>
+        <Package>Mod</Package>
+        <AffectsSavedGames>0</AffectsSavedGames>
+    </Properties>
+    <Dependencies>
+        <Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME" />
+    </Dependencies>
+    <ActionCriteria>
+        <Criteria id="always">
+            <AlwaysMet></AlwaysMet>
+        </Criteria>
+    </ActionCriteria>
+    <ActionGroups>
+        <!-- Shell scope: register the input action + its default key binding so it
+             shows up (and is rebindable) in the keyboard options menu. -->
+        <ActionGroup id="shell-settler-lens-hotkey" scope="shell" criteria="always">
+            <Actions>
+                <UpdateDatabase>
+                    <Item>config/input.xml</Item>
+                </UpdateDatabase>
+                <UpdateText>
+                    <Item>text/en_us/InGameText.xml</Item>
+                </UpdateText>
+            </Actions>
+        </ActionGroup>
+        <!-- Game scope: load the handler that reacts to the action, plus the same
+             binding/text so it's available during an actual game. -->
+        <ActionGroup id="game-settler-lens-hotkey" scope="game" criteria="always">
+            <Actions>
+                <UpdateDatabase>
+                    <Item>config/input.xml</Item>
+                </UpdateDatabase>
+                <UIScripts>
+                    <Item>ui/settler-lens-hotkey.js</Item>
+                </UIScripts>
+                <UpdateText>
+                    <Item>text/en_us/InGameText.xml</Item>
+                </UpdateText>
+            </Actions>
+        </ActionGroup>
+    </ActionGroups>
+</Mod>

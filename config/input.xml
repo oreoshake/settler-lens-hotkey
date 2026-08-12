@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+    <!-- Declare a new keyboard input action. -->
+    <InputActions>
+        <Replace ActionId="nm-toggle-settler-lens" DeviceType="Keyboard"
+            Name="LOC_NM_SETTLER_LENS_HOTKEY_NAME"
+            Description="LOC_NM_SETTLER_LENS_HOTKEY_DESCRIPTION" />
+    </InputActions>
+    <!-- Make the action active in the map-facing contexts (world view and while a
+         unit is selected), matching how the built-in lens hotkeys behave. -->
+    <InputContextConstraints>
+        <Replace ActionId="nm-toggle-settler-lens" ContextId="World" />
+        <Replace ActionId="nm-toggle-settler-lens" ContextId="Unit" />
+    </InputContextConstraints>
+    <!-- Default binding: the 1 key (and numpad 1). Users can rebind it in options. -->
+    <InputActionDefaultGestures>
+        <Replace ActionId="nm-toggle-settler-lens" Index="0" GestureType="KBMouse" GestureData="KEY_1" />
+        <Replace ActionId="nm-toggle-settler-lens" Index="1" GestureType="KBMouse" GestureData="KEY_NP_1" />
+    </InputActionDefaultGestures>
+</Database>

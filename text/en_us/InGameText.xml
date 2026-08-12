@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+    <EnglishText>
+        <Replace Tag="LOC_NM_SETTLER_LENS_HOTKEY_NAME">
+            <Text>Toggle Settler Lens</Text>
+        </Replace>
+        <Replace Tag="LOC_NM_SETTLER_LENS_HOTKEY_DESCRIPTION">
+            <Text>Open the Settler lens; press again to return to the default lens.</Text>
+        </Replace>
+    </EnglishText>
+</Database>
